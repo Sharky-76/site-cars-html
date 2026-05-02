@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Luxury Cars Community - Supercars et passion automobile</title>
+
+  <meta name="description" content="Site de passionnés de voitures de luxe : Ferrari, Lamborghini, Porsche. Partage, likes, commentaires et communauté automobile.">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .title-font { font-family: 'Playfair Display', serif; }
+
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+    }
+
+    .card {
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px)}
+      to {opacity:1; transform: translateY(0)}
+    }
+
+    .hidden { display:none; }
+  </style>
+</head>
+
+<body>
+
+<header class="text-center py-10 fade-in">
+  <h1 class="text-5xl title-font font-bold">Luxury Cars Community</h1>
+  <p class="text-gray-200 mt-2">Rêver • <span id="adminLogin" class="cursor-pointer">Explorer</span> • Partager</p>
+</header>
+
+<section class="text-center mb-6">
+  <button onclick="showPage('home')" class="bg-black text-white px-4 py-2 rounded m-1">Accueil</button>
+  <button onclick="showPage('cars')" class="bg-black text-white px-4 py-2 rounded m-1">Voitures</button>
+  <button onclick="showPage('popular')" class="bg-black text-white px-4 py-2 rounded m-1">🔥 Populaires</button>
+  <button onclick="showPage('recent')" class="bg-black text-white px-4 py-2 rounded m-1">🆕 Récentes</button>
+  <button onclick="showPage('forum')" class="bg-black text-white px-4 py-2 rounded m-1">Communauté</button>
+  <button onclick="openPost()" class="bg-black text-white px-4 py-2 rounded m-1">+ Poster une voiture</button>
+  <button id="adminReset" class="bg-orange-500 text-white px-4 py-2 rounded m-1 hidden adminOnly" onclick="resetBios()">Reset bios</button>
+</section>
+
+<section id="home" class="text-center px-6 py-16 fade-in">
+  <div class="glass p-10 max-w-3xl mx-auto">
+    <h2 class="text-3xl font-bold mb-4">Bienvenue dans ton monde automobile</h2>
+    <p class="text-gray-200">
+      Ici tu peux découvrir les plus belles supercars du monde, partager tes photos, liker, commenter et vivre ta passion. Un endroit où rêve et réalité se rencontrent.
+    </p>
+  </div>
+  
+  <div class="grid md:grid-cols-3 gap-6 mt-10"> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Lamborghini')">
+  <h3 class="font-bold">Lamborghini</h3> 
+  <p class="text-gray-200">Puissance brute et design agressif</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Ferrari')">
+  <h3 class="font-bold">Ferrari</h3> 
+  <p class="text-gray-200">Performance et légende italienne</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Alpine')">
+  <h3 class="font-bold">Alpine</h3>
+  <p class="text-gray-200">Agilité et esprit français</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('BMW')">
+  <h3 class="font-bold">BMW</h3> 
+  <p class="text-gray-200">Sportivité allemande et élégance moderne</p>
+  </div>
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Audi')">
+  <h3 class="font-bold">Audi</h3> 
+  <p class="text-gray-200">Technologie, performance et design précis</p>
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Aston Martin')">
+  <h3 class="font-bold">Aston Martin</h3>
+  <p class="text-gray-200">Luxe britannique et raffinement extrême</p>
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Porsche')"> 
+  <h3 class="font-bold">Porsche</h3>
+  <p class="text-gray-200">Performance iconique et précision allemande</p>
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('McLaren')"> 
+  <h3 class="font-bold">McLaren</h3> 
+  <p class="text-gray-200">Hypercar légère et technologie de F1</p>
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Bugatti')">
+  <h3 class="font-bold">Bugatti</h3> 
+  <p class="text-gray-200">Luxe extrême et vitesse record mondiale</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Rolls-Royce')">
+  <h3 class="font-bold">Rolls-Royce</h3> 
+  <p class="text-gray-200">Luxe absolu et raffinement intemporel.</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Range Rover')">
+  <h3 class="font-bold">Range Rover</h3> 
+  <p class="text-gray-200">Élégance et capacité tout-terrain d’exception</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Bentley')">
+  <h3 class="font-bold">Bentley</h3> 
+  <p class="text-gray-200">Luxe britannique et performance raffinée.</p> 
+  </div> 
+  <div class="glass p-4 card cursor-pointer" onclick="showBrandBio('Maserati')">
+  <h3 class="font-bold">Maserati</h3> 
+  <p class="text-gray-200">Passion italienne et design sportif.</p> 
+  </div> 
+  </div>
+  <div id="brandBio" class="mt-6 text-lg font-bold"></div>
+  
+</section>
+
+<section id="cars" class="hidden px-6 py-10">
+  <div id="carContainer" class="grid md:grid-cols-3 gap-8"></div>
+</section>
+
+<section id="popular" class="hidden px-6 py-10">
+  <h2 class="text-2xl font-bold mb-6 text-center">🔥 Voitures populaires</h2>
+  <div id="popularContainer" class="grid md:grid-cols-3 gap-8"></div>
+</section>
+
+<section id="recent" class="hidden px-6 py-10">
+  <h2 class="text-2xl font-bold mb-6 text-center">🆕 Récentes</h2>
+  <div id="recentContainer" class="grid md:grid-cols-3 gap-8"></div>
+</section>
+
+<section id="forum" class="hidden px-6 py-10">
+  <div class="glass p-6 max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold mb-4">💬 Communauté</h2>
+    <textarea id="forumInput" class="w-full p-2 text-black rounded"></textarea>
+    <button onclick="addForumPost()" class="bg-purple-500 px-4 py-2 mt-2 rounded">Publier</button>
+    <button onclick="clearForum()" class="bg-red-500 px-3 py-1 mt-3 rounded">Tout supprimer</button>
+    <div id="forumList" class="mt-6 space-y-3"></div>
+  </div>
+</section>
+
+<div id="postModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white p-6 rounded-xl w-96 text-black">
+    <h2 class="text-xl font-bold mb-3">Poster une voiture</h2>
+    <input id="carName" placeholder="Nom voiture" class="w-full p-2 border mb-2">
+    <input id="carImg" placeholder="URL image" class="w-full p-2 border mb-2">
+    <textarea id="carBio" placeholder="Bio" class="w-full p-2 border mb-2"></textarea>
+    <button onclick="addCar()" class="bg-black text-white px-4 py-2 rounded">Publier</button>
+    <button onclick="closePost()">Fermer</button>
+  </div>
+</div>
+
+<section class="text-center py-10">
+  <h2 class="text-2xl font-bold">Subscribe</h2>
+  <input id="emailInput" class="p-2 border rounded mt-2 text-black" placeholder="Email">
+  <button onclick="subscribe()" class="bg-black text-white px-4 py-2 rounded ml-2">S'abonner</button>
+  <div id="subscriberList" class="mt-2 text-gray-200"></div>
+</section>
+
+<footer class="text-center py-6 text-gray-400">
+  © 2026 Luxury Cars Community — Tous droits réservés
+</footer>
+
+<script>
+
+let isAdmin = false;
+
+let cars = JSON.parse(localStorage.getItem('cars')) || [
+  {name:'Lamborghini Urus',img:'https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/urus/2022/07_11_restyle/s/urus_s2_m.jpg',bio:'La Lamborghini Urus est le SUV emblématique du constructeur italien, alliant puissance extrême et luxe raffiné. Avec son moteur V8 biturbo de 650 chevaux, elle accélère de 0 à 100 km/h en seulement 3,6 secondes, offrant des performances dignes d’une supercar tout en conservant le confort d’un SUV haut de gamme. Son design agressif, caractérisé par des lignes anguleuses et des prises d’air imposantes, reflète l’ADN Lamborghini et ne passe jamais inaperçu sur la route. À l’intérieur, l’Urus combine technologie et luxe avec des matériaux haut de gamme, des écrans tactiles intuitifs et un habitacle modulable pour accueillir quatre passagers dans un confort optimal. Ses systèmes de conduite avancés, incluant modes de conduite adaptés à différents terrains, permettent de dominer aussi bien la ville que les routes sinueuses ou les chemins accidentés. La Lamborghini Urus symbolise la fusion parfaite entre performance, design et praticité, séduisant les passionnés d’automobile qui veulent un véhicule spectaculaire mais utilisable au quotidien. C’est un choix idéal pour ceux qui recherchent la puissance brute d’une Lamborghini sans renoncer au confort et à la polyvalence d’un SUV moderne.'},
+  {name:'Ferrari Purosangue',img:'https://res.cloudinary.com/dsxfn6o4q/image/upload/c_fill,g_center,h_467,w_624/v1726504696/ugy9nvbu1wrynq9zbhjl.jpg',bio:'La Ferrari Purosangue est le premier SUV de Ferrari, incarnant la fusion entre l’ADN de la marque italienne et la polyvalence d’un SUV. Équipé d’un moteur V12 de 715 chevaux, il propulse ses occupants de 0 à 100 km/h en seulement 3,3 secondes, offrant des sensations de conduite comparables à celles d’une supercar. Son design audacieux combine élégance et agressivité, avec des lignes fluides, une calandre imposante et des détails aérodynamiques qui rappellent les modèles sportifs emblématiques de Ferrari. L’intérieur, luxueux et sophistiqué, allie confort, technologie avancée et finitions sur mesure, permettant à quatre passagers de voyager dans un confort optimal. Avec ses modes de conduite polyvalents et ses systèmes d’assistance dernier cri, la Purosangue est adaptée à la ville comme aux longues routes sinueuses. Elle symbolise l’alliance parfaite entre performance, luxe et praticité, séduisant les amateurs de voitures qui veulent une expérience Ferrari au quotidien.'},
+  {name:'Alpine A110',img:'https://cdn.luxatic.com/wp-content/uploads/2017/12/Alpine-A110-Premiere-Edition-1.jpg',bio:'L’Alpine A110 est une icône de légèreté et d’agilité, emblématique du sport automobile français. Son moteur quatre cylindres turbo de 292 chevaux et son châssis ultra-léger lui permettent de passer de 0 à 100 km/h en 4,5 secondes, offrant une maniabilité exceptionnelle sur route comme sur piste. Son design compact et aérodynamique, avec des lignes épurées et un profil élancé, reflète l’élégance sportive et la précision française. L’intérieur, minimaliste mais raffiné, privilégie le conducteur avec une position basse, des matériaux de qualité et une instrumentation claire. L’Alpine A110 se distingue par sa capacité à combiner performance et plaisir de conduite, tout en restant accessible et pratique au quotidien. C’est une voiture pour ceux qui recherchent une expérience de pilotage authentique, légère et réactive, fidèle à l’esprit des Alpine classiques.'},
+  {name:'Aston Martin DB12',img:'https://www.largus.fr/images/styles/max_1300x1300/public/2023-05/aston-martin-db12-2023-vert-avd-mk_14.jpg',bio:'L’Aston Martin DB12 est un coupé de grand tourisme alliant luxe, élégance et performances modernes. Succédant à la célèbre DB11, elle offre un design raffiné, un moteur puissant et une expérience de conduite à la fois sportive et confortable, fidèle à l’esprit Aston Martin.'}
+];
+
+// === ADMIN PANEL ===
+
+// Prompt mot de passe admin caché
+  document.getElementById('adminLogin').addEventListener('click', function() {
+    let password = prompt("Mot de passe admin :");
+
+    if(password === "admin123"){
+      isAdmin = true;
+      alert("Mode admin activé 🔓");
+
+      // affiche tous les boutons admin
+      document.querySelectorAll('.adminOnly').forEach(btn => {
+        btn.classList.remove('hidden');
+      });
+
+      renderCars();
+    } else {
+      alert("Mot de passe incorrect ❌");
+    }
+  });
+
+function renderCars(){
+  let container = document.getElementById('carContainer');
+  container.innerHTML = '';
+
+  cars.forEach((c,i)=>{
+    let likes = localStorage.getItem('global_like_'+i) || 0;
+
+    let div = document.createElement('div');
+    div.className='glass p-4 card';
+
+    div.innerHTML=`
+      <img src="${c.img}" class="rounded-xl cursor-pointer" onclick="toggleBio(${i})">
+      <p class="text-sm text-gray-400">Clique sur la voiture pour en savoir plus...</p>
+
+      <h3 class="font-bold mt-2">${c.name}</h3>
+      <p id="bio${i}" class="hidden text-gray-200 text-sm">${c.bio}</p>
+
+      <div class="mt-2">
+        <button onclick="like(${i},'add')">❤️</button>
+        <button onclick="like(${i},'remove')">💔</button>
+        <span id="like${i}">${likes}</span>
+
+        <button onclick="react(${i}, 'fire')">🔥</button>
+        <span id="fire${i}">${parseInt(localStorage.getItem('reaction_fire_' + i) || 0)}</span>
+
+        <button onclick="react(${i}, 'love')">😍</button>
+        <span id="love${i}">${parseInt(localStorage.getItem('reaction_love_' + i) || 0)}</span>
+      </div>
+      
+
+       ${isAdmin ? `
+        <button onclick="deleteCar(${i})" class="text-red-400">Supprimer</button>
+        <button onclick="editBio(${i})" class="text-yellow-400 ml-2">✏️ Modifier la bio</button>
+      ` : ''}
+
+      <input onkeydown="comment(event,${i})" placeholder="Commenter..." class="w-full p-2 border mt-2 text-black">
+      <div id="comments${i}"></div>
+    `;
+
+    container.appendChild(div);
+    loadComments(i);
+  });
+}
+
+// === RESET BIOS ADMIN ===
+const defaultBios = {
+  "Lamborghini Urus": `La Lamborghini Urus est le SUV emblématique du constructeur italien, alliant puissance extrême et luxe raffiné.`,
+  "Ferrari Purosangue": `La Ferrari Purosangue est le premier SUV de Ferrari, alliant performance et luxe.`,
+  "Alpine A110": `L’Alpine A110 est une icône française de légèreté et d’agilité.`,
+  "Aston Martin DB12": `L’Aston Martin DB12 allie luxe, élégance et performances modernes.`
+};
+
+function resetBios(){
+  if(!isAdmin) return;
+  cars.forEach(car=>{
+    if(defaultBios[car.name]){
+      car.bio = defaultBios[car.name];
+    }
+  });
+  localStorage.setItem('cars', JSON.stringify(cars));
+  renderCars();
+}
+
+// === EDIT BIO ADMIN ===
+function editBio(i){
+  if(!isAdmin) return;
+  let newBio = prompt("Nouvelle bio pour "+cars[i].name, cars[i].bio);
+  if(newBio){
+    cars[i].bio = newBio;
+    localStorage.setItem('cars', JSON.stringify(cars));
+    renderCars();
+  }
+}
+
+// === DELETE CAR ADMIN ===
+function deleteCar(i){
+  if(!isAdmin) return;
+  cars.splice(i,1);
+  localStorage.setItem('cars', JSON.stringify(cars));
+  renderCars();
+}
+
+
+function renderPopular(){
+  let container = document.getElementById('popularContainer');
+  container.innerHTML='';
+
+  let sorted=[...cars].map((c,i)=>({...c,likes:parseInt(localStorage.getItem('global_like_'+i)||0)}))
+  .sort((a,b)=>b.likes-a.likes);
+
+  sorted.forEach(c=>{
+    let div=document.createElement('div');
+    div.className='glass p-4 card';
+    div.innerHTML=`
+      <img src="${c.img}" class="rounded-xl" onclick="this.nextElementSibling.classList.toggle('hidden')">
+      <p class="text-sm text-gray-400">Clique sur la voiture pour en savoir plus...</p>
+      <h3 class="font-bold">${c.name}</h3>
+      <p class="hidden">${c.bio}</p>
+      ❤️ ${c.likes}
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderRecent(){
+  let container=document.getElementById('recentContainer');
+  container.innerHTML='';
+  [...cars].reverse().forEach(c=>{
+    let div=document.createElement('div');
+    div.className='glass p-4 card';
+    div.innerHTML=`<img src="${c.img}"><h3>${c.name}</h3>`;
+    container.appendChild(div);
+  });
+}
+
+function react(i, type){
+  let key = 'reaction_' + type + '_' + i;
+  let val = parseInt(localStorage.getItem(key) || 0);
+  val++;
+  localStorage.setItem(key, val);
+
+  document.getElementById(type + i).innerText = val;
+}
+
+function like(i,action){
+  let key='global_like_'+i;
+  let val=parseInt(localStorage.getItem(key)||0);
+
+  if(action==='add') val++;
+  if(action==='remove'){ val--; if(val<0) val=0;}
+
+  localStorage.setItem(key,val);
+  document.getElementById('like'+i).innerText=val;
+}
+
+function toggleBio(i){
+  document.getElementById('bio'+i).classList.toggle('hidden');
+}
+
+
+function showPage(p){
+  ['home','cars','popular','recent','forum'].forEach(id=>{
+    let el = document.getElementById(id);
+    if(el) el.classList.add('hidden');
+  });
+
+  let section = document.getElementById(p);
+  if(section) section.classList.remove('hidden');
+
+  if(p==='cars') renderCars();
+  if(p==='popular') renderPopular();
+  if(p==='recent') renderRecent();
+  if(p==='forum') loadForum();
+}
+
+function comment(e,i){
+  if(e.key==='Enter'){
+    let arr=JSON.parse(localStorage.getItem('comments_'+i)||'[]');
+    arr.push(e.target.value);
+    localStorage.setItem('comments_'+i,JSON.stringify(arr));
+    e.target.value='';
+    loadComments(i);
+  }
+}
+
+function loadComments(i){
+  let box=document.getElementById('comments'+i);
+  let arr=JSON.parse(localStorage.getItem('comments_'+i)||'[]');
+  box.innerHTML=arr.map((c,idx)=>`💬 ${c} <button onclick="deleteComment(${i},${idx})">x</button>`).join('<br>');
+}
+
+function deleteComment(i,idx){
+  let arr=JSON.parse(localStorage.getItem('comments_'+i)||'[]');
+  arr.splice(idx,1);
+  localStorage.setItem('comments_'+i,JSON.stringify(arr));
+  loadComments(i);
+}
+
+function addForumPost(){
+  let input=document.getElementById('forumInput');
+  let posts=JSON.parse(localStorage.getItem('forum')||'[]');
+  posts.push(input.value);
+  localStorage.setItem('forum',JSON.stringify(posts));
+  input.value='';
+  loadForum();
+}
+
+function loadForum(){
+  let list=document.getElementById('forumList');
+  let posts=JSON.parse(localStorage.getItem('forum')||'[]');
+  list.innerHTML=posts.map((p,i)=>`${p} <button onclick="deletePost(${i})">x</button>`).join('<br>');
+}
+
+function deletePost(i){
+  let posts=JSON.parse(localStorage.getItem('forum')||'[]');
+  posts.splice(i,1);
+  localStorage.setItem('forum',JSON.stringify(posts));
+  loadForum();
+}
+
+function clearForum(){
+  if(!isAdmin) return;
+  localStorage.removeItem('forum');
+  loadForum();
+}
+
+function subscribe(){
+  let email = document.getElementById('emailInput').value;
+  if(!email) return alert("Entre un email valide !");
+
+  let list = JSON.parse(localStorage.getItem('subscribers') || '[]');
+  list.push(email);
+  localStorage.setItem('subscribers', JSON.stringify(list));
+
+  document.getElementById('subscriberList').innerText =
+    "✅ Abonnement réussi !";
+
+  document.getElementById('emailInput').value = "";
+}
+
+
+function openPost(){
+  document.getElementById('postModal').classList.remove('hidden');
+
+  document.getElementById('carName').value = "";
+  document.getElementById('carImg').value = "";
+  document.getElementById('carBio').value = "";
+}
+
+function closePost(){
+  document.getElementById('postModal').classList.add('hidden');
+}
+
+function addCar(){
+  let name = document.getElementById('carName').value;
+  let img = document.getElementById('carImg').value;
+  let bio = document.getElementById('carBio').value;
+
+  cars.push({name,img,bio});
+  localStorage.setItem('cars', JSON.stringify(cars));
+
+  document.getElementById('carName').value = "";
+  document.getElementById('carImg').value = "";
+  document.getElementById('carBio').value = "";
+  closePost();
+  renderCars();
+  renderPopular();
+  renderRecent();
+}
+
+function showBrandBio(brand){
+  const bios = {
+    "Lamborghini": `Parmi les constructeurs de voitures de luxes se trouve une autre marque italienne : Lamborghini. À l'origine pourtant, son fondateur, Ferruccio Lamborghini, avait misé sur un autre type de véhicule puisque la marque fabriquait... des tracteurs ! Les affaires devenues rapidement florissantes, le patron décida d'assouvir une passion dévorante : construire des voitures de luxe aussi sportives que celles des déjà célèbres Ferrari et Maserati. Si elle ne surpassera pas forcément ces deux concurrents, la marque  Lamborghini réussira tout de même à produire la Lamborghini Countach, commercialisée en 1974 et 1990. Un modèle qui laissera ensuite la place à des voitures plus puissantes encore et offrant une expérience de conduite hors du commun : la Murciélago, l’Aventador, la Gallardo, et, plus récemment, la Veneno Roadster. Cette dernière se distinguera en 2018 comme étant la voiture la plus chère homologuée sur route avec un coût qui s'envole littéralement : 3,7 millions d’euros !`,
+
+    "Ferrari": `Impossible d'évoquer les véhicules de luxe sans citer Ferrari ! La très célèbre marque italienne, souvent associée à la couleur rouge flamboyante, est l'une des plus connues au monde. Créée en 1947 par Enzo Ferrari, la marque au cheval cabré va rapidement devenir synonyme de luxe. Aussi à l'aise sur routes que sur circuits, Ferrari va marquer l'histoire des courses automobiles et notamment de la Formule 1 avec son écurie Scuderia. Ses voitures seront tour à tour pilotées par l'Italien Alberto Ascari, l'Allemand Michael Schumacher, ou encore l'Autrichien Niki Lauda. Les modèles plus emblématiques de Ferrari sont la Ferrari 488 Pista, la 250 GTO, la Berlinetta, la 550 Maranello, la F40, la Ferrari Portofino et, plus récemment, LaFerrari (également appelée « F70 » ou « F150 »). Ce modèle est le tout premier de la marque à être équipé d'une technologie hybride. Une grande partie de ces voitures sont réalisées à la main. De quoi expliquer la qualité des voitures et les prix qui vont avec !`,
+
+    "Alpine": `On la reconnaît souvent pour son esprit sportif pur et son héritage français : Alpine. Une marque née de la passion de la course automobile, qui renaît aujourd’hui comme symbole de légèreté et d’agilité. Depuis sa relance moderne, elle incarne le plaisir de conduite à la française avec une philosophie simple : aller vite, mais avec finesse. Son modèle emblématique, l’Alpine A110, incarne parfaitement cet esprit avec son poids plume, sa maniabilité exceptionnelle et ses performances impressionnantes. Alpine ne cherche pas à être la plus puissante, mais la plus précise, offrant une expérience de conduite unique, centrée sur les sensations et le plaisir pur.`,
+
+    "BMW": `On connait plus son acronyme que son nom complet : Bayerische Motoren Werke AG, communément appelé BMW. Une marque allemande qui rayonne dans le monde de l'automobile de luxe depuis 1916. Un symbole de berlines capables des plus hautes performances et de technologies de pointe. Ses modèles sont aussi nombreux qu'iconiques, comme la BMW série 7, modèle phare de la marque avec ses innovations techniques, son confort et son expérience de conduite incomparable. On peut également citer la BMW Série 5 et son dynamisme à toute épreuve, la BMW X7 qui est la signification même d'un SUV, est le plus imposant de cette gamme, ou encore la BMW M3, devenue une des icônes dans le secteur des automobiles sportives grâce notamment à la puissance exceptionnelle de son moteur.`,
+
+    "Audi": `On la connaît sous ses quatre anneaux emblématiques : Audi. Une marque allemande fondée sur la technologie, la performance et le design moderne. Depuis des décennies, Audi s’impose comme un acteur majeur du haut de gamme automobile, en combinant innovation et élégance. Ses modèles iconiques comme l’Audi A8 illustrent le summum du confort et de la technologie, tandis que la gamme Audi RS6 incarne la sportivité extrême alliée à la praticité. Audi est également pionnière dans les technologies de transmission intégrale avec son célèbre système quattro, devenu une référence mondiale.`,
+
+    "Aston Martin": `Au palmarès des marques automobiles les plus luxueuses, les Anglais tirent encore et toujours leur épingle du jeu. Design élégant, espace intérieur d'exception, conduite exceptionnelle et performance extrême : autant de superlatifs que mérite la marque britannique Aston Martin. Une marque automobile qui a vu le jour en 1913, sous l'impulsion de Robert Bamford et Lionel Martin. Mais c'est en 1947 qu'Aston Martin investira réellement le secteur des voitures sportives de luxe. Cette année-là, un certain David Brown rachète la marque et crée la célèbre série des DB. L'un des modèles les plus connus sera la DB5 : elle deviendra en 1963 la voiture officielle de James Bond.`,
+
+    "Porsche": `C'est l'une des marques d'automobiles de luxe les plus prisées : Porsche. Synonyme d'élégance et de puissance, elle a été fondée en 1931 par Ferdinand Porsche, un ingénieur, industriel, motoriste et designer de talent. L'homme sera à l'origine de voitures de sport très performantes, bourrées de technologies et au design raffiné offrant une expérience de conduite exaltante. Parmi les modèles les plus plébiscités par les amoureux de belles sportives : la Porsche 911, fleuron de la marque, la gamme 718 et ses modèles emblématiques que sont la 718 Boxster et la 718 Cayman, sans oublier la Porsche Panamera. Plus récemment, le constructeur allemand a fait son entrée sur le segment des voitures électriques avec son modèle Taycan. Une voiture sportive au design futuriste et aux performances époustouflantes.`,
+
+    "McLaren": `On la reconnaît immédiatement à son ADN issu de la Formule 1 : McLaren. Une marque britannique synonyme de performance extrême, d’innovation et de technologie de pointe. Fondée sur l’ingénierie de course, McLaren transpose son savoir-faire sur route avec des modèles d’exception comme la McLaren 720S ou la McLaren P1, véritables concentrés de puissance et d’aérodynamisme. Chaque voiture est conçue pour offrir une expérience de conduite radicale, où légèreté et performance se combinent à la perfection. McLaren incarne l’excellence du sport automobile moderne, avec une approche résolument tournée vers la performance pure.`,
+
+    "Bugatti": `La marque est indissociable du nom de son fondateur : Ettore Bugatti voulait créer des voitures d'exception, à l'esthétique irréprochable et aux performances impressionnantes. Force est de constater que cet industriel italien, naturalisé français peu de temps avant sa mort en 1947, a réussi son pari. Avec sa Bugatti Chiron et sa motorisation W16 de 8 litres, la marque donne naissance à une véritable icône automobile. Elle poursuit sur sa lancée avec le modèle aérodynamique Divo, dont seulement 40 exemplaires ont été construits. Sans oublier la fameuse "voiture noire", un véhicule unique au monde et qui tire son inspiration de la Bugatti Type 57 SC Atlantic.`,
+
+    "Rolls-Royce": `C'est l'emblème du luxe à l'anglaise : Rolls Royce. Créée en 1904, la marque s'est tout de suite positionnée sur le secteur de la voiture de luxe. Reconnaissable entre mille, Rolls Royce est mondialement connu grâce à sa petite statuette mascotte située sur le capot de chacun de ses modèles, le : Spirit of Ecstasy (l'esprit d'extase, tout un programme !). Les voiture siglées RR sont mythiques. Parmi elles, on peut citer la série des Rolls Royce Phantom, ou la Silver Ghost (réputée pour être la voiture la plus chère au monde). Racheté en 1998 par BMW, Rolls Royce a su rester fidèle à son ADN du luxe britannique. Ses modèles plus contemporains séduisent une clientèle fortunée et exigeante. Leurs noms ? Ghost, Wraith, Phantom 8, et plus récemment, Cullinan, du nom du plus imposant diamant brut jamais découvert au monde. Le budget de cette voiture d'exception donne le vertige : comptez 400 000 dollars tout de même !`,
+
+    "Range Rover": `On associe souvent son nom à l’aventure et au luxe tout-terrain : Range Rover. Véritable icône britannique, cette marque représente depuis des décennies le mariage parfait entre élégance et capacités off-road. Son modèle phare, le Range Rover, incarne le summum du SUV de luxe avec un confort exceptionnel, des technologies avancées et une présence imposante sur la route. Range Rover ne se contente pas d’être luxueux : il est aussi capable d’affronter les terrains les plus extrêmes, ce qui en fait un symbole d’élégance sans compromis.`,
+
+    "Bentley": `Dans le top 10 des marques de voitures les plus luxueuses, les Britanniques tiennent encore et toujours le haut du pavé avec Bentley. Une des marques les plus chères du monde, associée au milieu du cinéma, des rock stars et de la Royauté. Créer une voiture belle et rapide qui soit la meilleure de sa catégorie. Tel était le vœu de Walter Owen Bentley, le fondateur de la marque éponyme en 1919. Un principe fondateur qui reste, une décennie plus tard, d'actualité. Ses modèles les plus célèbres ? Mark et Continental. Pour l'anecdote, il faut savoir que Bentley avait séduit Ian Fleming, l'auteur de la saga James Bond. Dans plusieurs ouvrages, l'agent secret 007 conduit en effet un coupé R-type Continental Fastback à l'intérieur luxueux. Mais Bentley s'est également fait un nom plus près de chez nous : la marque de luxe britannique a remporté plusieurs titres en participant à des courses automobiles, dont les célèbres 24h du Mans.`,
+
+    "Maserati": `En matière d'automobile de luxe, les Italiens ne sont jamais bien loin. Autre marque évocatrice de voitures de sport : Maserati. Fondée en 1914 dans la ville de Bologne par les frères Maserati, la marque ne perce pas immédiatement auprès des amateurs de voitures fortunés. Il faudra attendre plusieurs rachats et plusieurs décennies pour que le constructeur italien se distingue grâce à des modèles au design innovant, tels que la Maserati A6 en 1947 et la 3500 GT dix ans plus tard. Le design italien frappera plus récemment avec des modèles devenus depuis emblématiques de la marque : la Spyder, la Quattroporte, la GranTurismo, sans oublier la Ghibli.`
+  };
+
+  document.getElementById('brandBio').innerText = bios[brand] || "";
+}
+
+</script>
+
+</body>
+</html>
